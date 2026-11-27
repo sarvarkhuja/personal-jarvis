@@ -29,15 +29,15 @@ export function WeekHeader({ week, monthName, goal, hours, tab, onTab, knowKeys,
     { id: 'notes', label: 'Notes', count: String(noteCount) },
   ];
   return (
-    <section aria-label={`Week ${week}`} className="rounded-lg border border-border bg-surface p-6">
+    <section aria-label={`Week ${week}`} className="rounded-lg border border-border bg-surface p-4 sm:p-6">
       <div className={cn(mono, 'flex items-baseline justify-between gap-3 text-text-secondary')}>
         <span>{monthName} · week {week} of 28</span>
         <span>{hours}h core</span>
       </div>
-      <h2 className="mt-3 max-w-[60ch] text-2xl leading-tight tracking-tight text-text-display">{goal.replace(/\.$/, '')}</h2>
+      <h2 className="mt-3 max-w-[60ch] text-xl leading-tight sm:text-2xl tracking-tight text-text-display">{goal.replace(/\.$/, '')}</h2>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Week sections" className="inline-flex flex-wrap items-center rounded-full border border-border-visible p-0.5">
+      <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div role="tablist" aria-label="Week sections" className="grid w-full grid-cols-4 rounded-2xl border border-border-visible p-0.5 sm:inline-flex sm:w-auto sm:items-center sm:rounded-full">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -48,7 +48,7 @@ export function WeekHeader({ week, monthName, goal, hours, tab, onTab, knowKeys,
               aria-controls={`week-panel-${t.id}`}
               onClick={() => onTab(t.id)}
               className={cn(
-                'inline-flex min-h-8 items-center gap-2 rounded-full px-4 text-sm transition-colors duration-200 motion-reduce:transition-none',
+                'inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs transition-colors sm:min-h-8 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm duration-200 motion-reduce:transition-none',
                 tab === t.id ? 'bg-text-display text-background' : 'text-text-secondary hover:text-text-primary',
               )}
             >
@@ -57,12 +57,12 @@ export function WeekHeader({ week, monthName, goal, hours, tab, onTab, knowKeys,
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between gap-1 sm:justify-end">
           {week > 1 && (
             <Link href={`/roadmap?w=${week - 1}&t=${tab}`} scroll={false} aria-label={`Previous week, week ${week - 1}`} className="inline-flex min-h-8 items-center rounded-full px-3 font-mono text-[11px] text-text-secondary hover:text-text-primary">← W{week - 1}</Link>
           )}
           {week < 28 && (
-            <Link href={`/roadmap?w=${week + 1}&t=${tab}`} scroll={false} aria-label={`Next week, week ${week + 1}`} className="inline-flex min-h-8 items-center rounded-full px-3 font-mono text-[11px] text-text-secondary hover:text-text-primary">W{week + 1} →</Link>
+            <Link href={`/roadmap?w=${week + 1}&t=${tab}`} scroll={false} aria-label={`Next week, week ${week + 1}`} className="ml-auto inline-flex min-h-8 items-center rounded-full px-3 font-mono text-[11px] text-text-secondary hover:text-text-primary">W{week + 1} →</Link>
           )}
         </div>
       </div>

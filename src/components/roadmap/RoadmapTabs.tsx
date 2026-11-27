@@ -10,14 +10,14 @@ const TABS = [
 /** Segmented link row (GoalsFilter recipe). */
 export function RoadmapTabs({ active }: { active: (typeof TABS)[number]['value'] }) {
   return (
-    <div className="inline-flex flex-wrap items-center rounded-full border border-border-visible p-0.5" data-testid="roadmap-tabs">
+    <div className="flex w-full items-center rounded-full border border-border-visible p-0.5 sm:inline-flex sm:w-auto" data-testid="roadmap-tabs">
       {TABS.map((t) => (
         <Link
           key={t.value}
           href={t.href}
           aria-current={active === t.value ? 'page' : undefined}
           className={
-            'rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-200 ease-out motion-reduce:transition-none ' +
+            'flex-1 whitespace-nowrap rounded-full px-2 py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.06em] transition-colors sm:flex-none sm:px-3 sm:text-[11px] sm:tracking-[0.08em] duration-200 ease-out motion-reduce:transition-none ' +
             (active === t.value ? 'bg-text-display text-background' : 'text-text-secondary hover:text-text-primary')
           }
         >

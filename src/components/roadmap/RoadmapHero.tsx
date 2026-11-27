@@ -30,7 +30,7 @@ export function RoadmapHero({ weekKeys, stretchKeys, months, selectedWeek, nextI
   const selectedMonth = Math.ceil(selectedWeek / 4);
 
   return (
-    <section aria-label="Roadmap progress" className="grid gap-8 rounded-lg border border-border bg-surface p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <section aria-label="Roadmap progress" className="grid gap-6 rounded-lg border border-border bg-surface p-4 sm:gap-8 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col justify-between gap-6">
         <div>
           <p className="font-doto text-[clamp(64px,10vw,120px)] leading-[0.85] tracking-[-0.02em] text-text-display tabular-nums">
@@ -49,7 +49,7 @@ export function RoadmapHero({ weekKeys, stretchKeys, months, selectedWeek, nextI
           </div>
           {stretch > 0 && <p className={cn(mono, 'mt-2 text-text-disabled')}>+{stretch} senior stretch</p>}
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="flex items-center gap-1" role="img" aria-label={`Active on ${dots.filter(Boolean).length} of the last 14 days`}>
             {dots.map((on, i) => (
               <span key={i} className={cn('size-1.5 rounded-full', on ? 'bg-text-display' : 'bg-border-visible')} />
@@ -63,7 +63,7 @@ export function RoadmapHero({ weekKeys, stretchKeys, months, selectedWeek, nextI
 
       <div className="flex flex-col gap-6">
         {next ? (
-          <div className="rounded-lg border border-border-visible p-5">
+          <div className="rounded-lg border border-border-visible p-4 sm:p-5">
             <p className={cn(mono, 'text-text-secondary')}>Next up · week {next.week} · {next.kicker.toLowerCase()}</p>
             <p className="mt-3 text-lg leading-snug tracking-tight text-text-primary">{next.text}</p>
             <Link

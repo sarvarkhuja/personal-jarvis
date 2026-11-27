@@ -1,8 +1,10 @@
+import { cookies } from 'next/headers';
 import { createReadClient } from '@/lib/supabase/read';
 import { requireUserId } from '@/lib/auth/server-user';
 import { loadProfile } from '@/lib/data/profile';
 import { loadNotes, loadProgress } from '@/lib/data/roadmap';
 import { toUserDate } from '@/lib/domain/timezone';
+import { ROADMAP_VIEW_COOKIE, resolveRoadmapView } from '@/lib/domain/roadmap-view';
 import { activityDots, currentWeek, knownTopics, paceSummary } from '@/lib/domain/roadmap';
 import {
   CAPSTONES, CURRICULUM, MONTH_NAMES, WEEKS,
@@ -12,7 +14,7 @@ import { ProgressProvider } from '@/components/roadmap/ProgressProvider';
 import { RoadmapHero } from '@/components/roadmap/RoadmapHero';
 import { RoadmapTabs } from '@/components/roadmap/RoadmapTabs';
 import { WeekFooter } from '@/components/roadmap/WeekHeader';
-import { WeekWorkspace, type WeekTab } from '@/components/roadmap/WeekWorkspace';
+import { WeekWorkspace } from '@/components/roadmap/WeekWorkspace';
 import { KnowledgeCount, KnowledgeList } from '@/components/roadmap/KnowledgeCard';
 import { BuildPanel, CapstoneBody, DoneCount, ExerciseList } from '@/components/roadmap/PracticeCards';
 import { NoteCard } from '@/components/roadmap/NoteCard';
@@ -23,8 +25,8 @@ import { WidgetCard, WidgetCount, WidgetEmpty } from '@/components/today/WidgetC
 const TRACK_ORDER = ['go', 'ai', 'ml'] as const;
 
 export default async function RoadmapPage({ searchParams }: { searchParams: Promise<{ w?: string; t?: string }> }) {
-  const { w, t } = await searchParams;
-  const tab: WeekTab = t === 'practice' || t === 'reading' || t === 'notes' ? t : 'concepts';
+  const params = await searchParams;
+  const savedView = (await cookies()).get(ROADMAP_VIEW_COOKIE)?.value;
   const userId = await requireUserId();
   const supabase = await createReadClient(userId);
   const [profile, progress, notes] = await Promise.all([
@@ -39,8 +41,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
   const doneSet = new Set(doneKeys);
   const current = currentWeek(weekKeys, doneSet);
   const nextItems = nextUpList(doneSet);
-  const parsed = w !== undefined && /^\d+$/.test(w) ? Number(w) : NaN;
-  const selected = parsed >= 1 && parsed <= 28 ? parsed : (current ?? 28);
+  const { week: selected, tab } = resolveRoadmapView(params, savedView, current ?? 28);
 
   const week = WEEKS[selected - 1];
   const cap = CAPSTONES.find((c) => c.n === week.capstoneId)!;
@@ -84,16 +85,16 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
   })).filter((g) => g.items.length > 0);
 
   return (
-    <main className="w-full space-y-4 px-4 py-8 pb-24">
-      <header className="mb-2 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-mono text-3xl font-bold uppercase leading-none tracking-[0.2em] text-text-primary">ROADMAP</h1>
+    <main className="w-full min-w-0 space-y-4 px-4 py-6 pb-24 sm:py-8">
+      <header className="mb-2 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <h1 className="font-mono text-2xl font-bold uppercase leading-none tracking-[0.2em] sm:text-3xl text-text-primary">ROADMAP</h1>
         <RoadmapTabs active="week" />
       </header>
 
       <ProgressProvider initial={doneKeys}>
         <RoadmapHero weekKeys={weekKeys} stretchKeys={STRETCH_KEYS} months={months} selectedWeek={selected} nextItems={nextItems} pace={pace} dots={dots} />
         <WeekWorkspace
-          key={selected}
+          key={`${selected}:${tab}`}
           initialTab={tab}
           week={selected}
           monthName={MONTH_NAMES[week.month - 1]}
@@ -174,7 +175,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
                               rel="noopener noreferrer"
                               className="flex min-h-10 items-baseline justify-between gap-3 border-b border-border py-2 text-sm text-text-primary hover:text-text-display"
                             >
-                              <span>{m.resource.title}</span>
+                              <span className="min-w-0 break-words">{m.resource.title}</span>
                               <span className={`${monoSm} shrink-0 text-text-disabled`}>{m.required ? 'required' : 'optional'} ↗</span>
                             </a>
                           </li>

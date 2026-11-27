@@ -1,10 +1,22 @@
 'use client';
 
-import { useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { ROADMAP_VIEW_COOKIE, ROADMAP_VIEW_MAX_AGE, serializeRoadmapView, type WeekTab } from '@/lib/domain/roadmap-view';
 import { WeekHeader } from './WeekHeader';
 
-export type WeekTab = 'concepts' | 'practice' | 'reading' | 'notes';
+export type { WeekTab };
 const TABS: WeekTab[] = ['concepts', 'practice', 'reading', 'notes'];
+
+/** Remember the view for the server (bare /roadmap restores it) and keep the URL shareable. */
+function useRememberView(week: number, tab: WeekTab) {
+  useEffect(() => {
+    document.cookie = `${ROADMAP_VIEW_COOKIE}=${serializeRoadmapView(week, tab)}; path=/; max-age=${ROADMAP_VIEW_MAX_AGE}; samesite=lax`;
+    const url = `/roadmap?w=${week}&t=${tab}`;
+    if (window.location.pathname + window.location.search !== url) {
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [week, tab]);
+}
 
 /**
  * Tab bar plus all four panels stacked in one grid cell: the cell is as tall as the
@@ -15,15 +27,11 @@ export function WeekWorkspace({ initialTab, panels, ...header }: {
   panels: Record<WeekTab, ReactNode>;
 } & Omit<ComponentProps<typeof WeekHeader>, 'tab' | 'onTab'>) {
   const [tab, setTab] = useState<WeekTab>(initialTab);
-
-  const select = (next: WeekTab) => {
-    setTab(next);
-    window.history.replaceState(null, '', `/roadmap?w=${header.week}&t=${next}`);
-  };
+  useRememberView(header.week, tab);
 
   return (
     <>
-      <WeekHeader {...header} tab={tab} onTab={select} />
+      <WeekHeader {...header} tab={tab} onTab={setTab} />
       <div className="grid">
         {TABS.map((t) => (
           <div

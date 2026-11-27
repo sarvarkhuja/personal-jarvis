@@ -20,7 +20,7 @@ export function WidgetCard({
   return (
     <section
       data-testid={testid}
-      className="mb-4 break-inside-avoid rounded-lg border border-border bg-surface p-6"
+      className="mb-4 break-inside-avoid rounded-lg border border-border bg-surface p-4 sm:p-6"
     >
       <header className="mb-5 flex items-baseline justify-between gap-3">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-secondary">
