@@ -32,7 +32,7 @@ export function WeekWorkspace({ initialTab, panels, ...header }: {
   return (
     <>
       <WeekHeader {...header} tab={tab} onTab={setTab} />
-      <div className="grid">
+      <div className="grid grid-cols-[minmax(0,1fr)]">
         {TABS.map((t) => (
           <div
             key={t}
@@ -41,7 +41,7 @@ export function WeekWorkspace({ initialTab, panels, ...header }: {
             aria-labelledby={`week-tab-${t}`}
             aria-hidden={tab !== t}
             inert={tab !== t}
-            className={`col-start-1 row-start-1 space-y-4 ${tab === t ? '' : 'invisible'}`}
+            className={`col-start-1 row-start-1 min-w-0 space-y-4 ${tab === t ? '' : 'invisible'}`}
           >
             {panels[t]}
           </div>

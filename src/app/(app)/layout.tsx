@@ -18,7 +18,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     )}>
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset suppressHydrationWarning className="bg-background">
+        <SidebarInset suppressHydrationWarning className="min-w-0 bg-background">
           {/* Mobile-only menu trigger — opens the off-canvas sidebar drawer.
               Hidden at md+, where the persistent rail is always visible. */}
           <SidebarTrigger

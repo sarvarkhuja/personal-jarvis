@@ -31,7 +31,7 @@ export function RoadmapHero({ weekKeys, stretchKeys, months, selectedWeek, nextI
 
   return (
     <section aria-label="Roadmap progress" className="grid gap-6 rounded-lg border border-border bg-surface p-4 sm:gap-8 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div className="flex flex-col justify-between gap-6">
+      <div className="flex min-w-0 flex-col justify-between gap-6">
         <div>
           <p className="font-doto text-[clamp(64px,10vw,120px)] leading-[0.85] tracking-[-0.02em] text-text-display tabular-nums">
             {String(doneCount).padStart(3, '0')}
@@ -61,7 +61,7 @@ export function RoadmapHero({ weekKeys, stretchKeys, months, selectedWeek, nextI
         </div>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         {next ? (
           <div className="rounded-lg border border-border-visible p-4 sm:p-5">
             <p className={cn(mono, 'text-text-secondary')}>Next up · week {next.week} · {next.kicker.toLowerCase()}</p>

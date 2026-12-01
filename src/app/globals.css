@@ -184,6 +184,10 @@
 
 /* Roadmap notes. One typographic contract shared by the editor (.ProseMirror)
    and the read-only NoteBody, so what you paste is exactly what you get back. */
+.note-prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .note-prose > * + * {
   margin-top: 0.5rem;
 }
@@ -248,6 +252,7 @@
   padding: 0 0.25rem;
 }
 .note-prose pre {
+  max-width: 100%;
   background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
